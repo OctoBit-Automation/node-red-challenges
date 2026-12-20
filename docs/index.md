@@ -1,3 +1,3 @@
-# Docs
+# node-red-challenges
 
-Docs can be found here
+Export .json files for challenges posted on the YouTube channel.
