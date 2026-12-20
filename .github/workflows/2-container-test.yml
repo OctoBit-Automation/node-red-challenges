@@ -1,0 +1,31 @@
+---
+name: 2 - Container test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  node-red-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Start Node-RED
+        run: |
+          docker run -d --name nodered -p 1880:1880 nodered/node-red:latest
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:1880/flows > /dev/null && break
+            sleep 2
+          done
+          curl -sf http://localhost:1880/flows > /dev/null
+
+      - name: Install test dependencies
+        run: pip install requests
+
+      - name: Run functional test
+        run: python tests/test_flow.py
+
+      - name: Show Node-RED log on failure
+        if: failure()
+        run: docker logs nodered
