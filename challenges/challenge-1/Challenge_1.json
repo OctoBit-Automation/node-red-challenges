@@ -1,1 +1,143 @@
-[{"id":"aa0d19903e8ab5cc","type":"tab","label":"Task 1","disabled":true,"info":"","env":[]},{"id":"e0223a6d323827ec","type":"comment","z":"aa0d19903e8ab5cc","name":"Task #1","info":"# Node-RED Challenge #1 \nTopic: Time variables \nTask: \nUsing inject, function, and debug nodes create a simple flow \nto convert timestamp into human-readable time string. \nThe output format should be: \"HH:MM:SS\". \nPlease note that if hours/minutes/seconds consist of only one digit, \nit should be still displayed as two. \n\nExample: 5 minutes past 9 am should be displayed as: \"09:05:00\". \nHint: Use Date class: https://lnkd.in/eK4cbKQ4","x":90,"y":60,"wires":[]},{"id":"bce0952255901ae6","type":"inject","z":"aa0d19903e8ab5cc","name":"","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"","payloadType":"date","x":120,"y":140,"wires":[["0028f30155fd1d15"]]},{"id":"b6350d941158240c","type":"debug","z":"aa0d19903e8ab5cc","name":"debug 1","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","statusVal":"","statusType":"auto","x":640,"y":140,"wires":[]},{"id":"0028f30155fd1d15","type":"function","z":"aa0d19903e8ab5cc","name":"function 1","func":"let date;\n\nif (typeof msg.payload === \"number\") {\n    date = new Date(msg.payload);\n} else if (msg.payload instanceof Date) {\n    date = msg.payload;\n} else {\n    date = new Date();\n}\n\nlet hours = String(date.getHours()).padStart(2, \"0\");\nlet minutes = String(date.getMinutes()).padStart(2, \"0\");\nlet seconds = String(date.getSeconds()).padStart(2, \"0\");\n\nmsg.payload = `${hours}:${minutes}:${seconds}`;\n\nreturn msg;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":400,"y":140,"wires":[["b6350d941158240c"]]},{"id":"47808665330c3bca","type":"inject","z":"aa0d19903e8ab5cc","name":"","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"object","payloadType":"date","x":120,"y":180,"wires":[["0028f30155fd1d15"]]},{"id":"fab4f19a728a82b0","type":"inject","z":"aa0d19903e8ab5cc","name":"","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"1762702598019","payloadType":"num","x":140,"y":220,"wires":[["0028f30155fd1d15"]]}]
+[
+    {
+        "id": "aa0d19903e8ab5cc",
+        "type": "tab",
+        "label": "Task 1",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e0223a6d323827ec",
+        "type": "comment",
+        "z": "aa0d19903e8ab5cc",
+        "name": "Task #1",
+        "info": "# Node-RED Challenge #1 \nTopic: Time variables \nTask: \nUsing inject, function, and debug nodes create a simple flow \nto convert timestamp into human-readable time string. \nThe output format should be: \"HH:MM:SS\". \nPlease note that if hours/minutes/seconds consist of only one digit, \nit should be still displayed as two. \n\nExample: 5 minutes past 9 am should be displayed as: \"09:05:00\". \nHint: Use Date class: https://lnkd.in/eK4cbKQ4",
+        "x": 90,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "bce0952255901ae6",
+        "type": "inject",
+        "z": "aa0d19903e8ab5cc",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 140,
+        "wires": [
+            [
+                "0028f30155fd1d15"
+            ]
+        ]
+    },
+    {
+        "id": "b6350d941158240c",
+        "type": "debug",
+        "z": "aa0d19903e8ab5cc",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "0028f30155fd1d15",
+        "type": "function",
+        "z": "aa0d19903e8ab5cc",
+        "name": "function 1",
+        "func": "let date;\n\nif (typeof msg.payload === \"number\") {\n    date = new Date(msg.payload);\n} else if (msg.payload instanceof Date) {\n    date = msg.payload;\n} else {\n    date = new Date();\n}\n\nlet hours = String(date.getHours()).padStart(2, \"0\");\nlet minutes = String(date.getMinutes()).padStart(2, \"0\");\nlet seconds = String(date.getSeconds()).padStart(2, \"0\");\n\nmsg.payload = `${hours}:${minutes}:${seconds}`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 140,
+        "wires": [
+            [
+                "b6350d941158240c"
+            ]
+        ]
+    },
+    {
+        "id": "47808665330c3bca",
+        "type": "inject",
+        "z": "aa0d19903e8ab5cc",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "object",
+        "payloadType": "date",
+        "x": 120,
+        "y": 180,
+        "wires": [
+            [
+                "0028f30155fd1d15"
+            ]
+        ]
+    },
+    {
+        "id": "fab4f19a728a82b0",
+        "type": "inject",
+        "z": "aa0d19903e8ab5cc",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1762702598019",
+        "payloadType": "num",
+        "x": 140,
+        "y": 220,
+        "wires": [
+            [
+                "0028f30155fd1d15"
+            ]
+        ]
+    }
+]

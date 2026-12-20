@@ -1,0 +1,46 @@
+name: 1 - Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # gitleaks needs history
+
+      - name: Validate JSON and Node-RED structure
+        run: |
+          for f in $(find challenges -name '*.json'); do
+            echo "Checking $f"
+            jq empty "$f"
+            # A Node-RED flow export must be an array of objects with id and type
+            jq -e 'type == "array" and all(.[]; has("id") and has("type"))' "$f" > /dev/null
+          done
+
+      - name: Fail if credentials appear in flow files
+        run: |
+          if grep -rIEl '"credentials"|"password"' challenges --include=*.json; then
+            echo "::error::Possible credentials found in flow files"
+            exit 1
+          fi
+
+      - name: Scan for secrets (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}  # only needed for org accounts
+
+      - name: Lint YAML
+        run: |
+          pip install yamllint
+          yamllint .github mkdocs.yml
+
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            **/*.md
