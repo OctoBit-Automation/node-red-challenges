@@ -3,7 +3,7 @@
         "id": "aa0d19903e8ab5cc",
         "type": "tab",
         "label": "Task 1",
-        "disabled": true,
+        "disabled": false,
         "info": "",
         "env": []
     },
