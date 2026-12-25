@@ -1,0 +1,171 @@
+[
+    {
+        "id": "a31fae16859245a8",
+        "type": "tab",
+        "label": "Task 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "87e29a4ab6e05687",
+        "type": "comment",
+        "z": "a31fae16859245a8",
+        "name": "Task #2",
+        "info": "# Node-RED Challenge #2\nTopic: Data manipulation\nTask: Create a single flow that:\n\n1. Generates random values, every second ranging from 2.0 to 6.0 (single decimal point). As the values will be plotted, to receive a smooth graph and realistic step up/down, after the first random number, every other number (from the 2nd second onwards) should be +/- 10% of the value generated in the previous second.\n\nExample: \n Time: 1s, Number: 4.3\n Time: 2s, Number: 4.6\n Time: 3s, Number: 4.5\n ...\n\n2. Saves the last 60 records and calculates min, max, and mean values. Displays them in a dashboard (for example using a template node).\n3. Plots values in a trend (last 60 sec), updating with every new record\n\nHint: Use the Math function and utilise environment variables (context/flow/global).",
+        "x": 110,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "18aae362f3f89781",
+        "type": "inject",
+        "z": "a31fae16859245a8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "2b1eab17be26b7f7"
+            ]
+        ]
+    },
+    {
+        "id": "2b1eab17be26b7f7",
+        "type": "function",
+        "z": "a31fae16859245a8",
+        "name": "function 4",
+        "func": "// Get previous value\nlet prev = flow.get(\"prevValue\") || 0;\n\n// Generate first random value between 2.0–6.0\nlet value;\nif (prev === 0) {\n    value = 2 + Math.random() * 4;\n} else {\n    // Next value within ±10% of previous\n    let change = prev * 0.1;\n    value = prev + (Math.random() * 2 * change - change);\n    // Clamp between 2.0–6.0\n    value = Math.max(2, Math.min(6, value));\n}\n\n// Round to one decimal place\nvalue = Math.round(value * 10) / 10;\n\n// Save as previous\nflow.set(\"prevValue\", value);\n\n// Maintain list of last 60\nlet history = flow.get(\"history\") || [];\nhistory.push(value);\nif (history.length > 60) history.shift();\nflow.set(\"history\", history);\n\n// Calculate stats\nlet min = Math.min(...history);\nlet max = Math.max(...history);\nlet mean = history.reduce((a,b)=>a+b,0)/history.length;\n\n// Prepare message for chart and dashboard\nmsg.payload = value;\nmsg.stats = { min, max, mean };\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 140,
+        "wires": [
+            [
+                "1214e843e8d93bc1",
+                "3f5c1c29027e2358",
+                "644737d3f8bca0b4"
+            ]
+        ]
+    },
+    {
+        "id": "1214e843e8d93bc1",
+        "type": "ui_chart",
+        "z": "a31fae16859245a8",
+        "name": "",
+        "group": "01510e6617d56f88",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "label": "Random values",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "60",
+        "removeOlderPoints": "60",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 460,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3f5c1c29027e2358",
+        "type": "ui_template",
+        "z": "a31fae16859245a8",
+        "group": "01510e6617d56f88",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"font-size: 18px; line-height: 1.4;\">\n    <b>Last 60s Statistics</b><br>\n  Min: {{msg.stats.min.toFixed(1)}}<br>\n  Max: {{msg.stats.max.toFixed(1)}}<br>\n  Mean: {{msg.stats.mean.toFixed(2)}}\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 440,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "644737d3f8bca0b4",
+        "type": "debug",
+        "z": "a31fae16859245a8",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "01510e6617d56f88",
+        "type": "ui_group",
+        "name": "Challenge #2",
+        "tab": "c01a605e8c98b1e4",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c01a605e8c98b1e4",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]
